@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wander With Me</title>
+<style>
+:root{--ink:#111;--mute:#888;--soft:#f6f6f6;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:300;line-height:1.6}
+header{text-align:center;padding:72px 24px 36px}
+h1{font-weight:200;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.18em;text-transform:uppercase;margin:0}
+h1 a{color:inherit;text-decoration:none}
+.tag{color:var(--mute);letter-spacing:.12em;font-size:.85rem;margin-top:12px}
+main{max-width:1100px;margin:0 auto;padding:0 20px 80px}
+#albums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:800px){#albums{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){#albums{grid-template-columns:1fr}}
+.album{display:block;color:inherit;text-decoration:none}
+.cover{aspect-ratio:4/3;background:var(--soft);overflow:hidden}
+.cover img,.cover video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.album:hover .cover img{transform:scale(1.03)}
+.album h2{font-weight:300;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;margin:12px 0 0}
+.album small{color:var(--mute);letter-spacing:.06em}
+.back{display:inline-block;margin:0 0 8px;color:var(--mute);text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.back:hover{color:var(--ink)}
+.atitle{font-weight:200;font-size:1.8rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+.adate{color:var(--mute);margin:0 0 28px}
+#grid{column-count:3;column-gap:16px}
+@media(max-width:800px){#grid{column-count:2}}
+@media(max-width:480px){#grid{column-count:1}}
+figure{break-inside:avoid;margin:0 0 16px}
+figure img,figure video{display:block;width:100%;height:auto;background:var(--soft)}
+figure img{cursor:zoom-in}
+figcaption{font-size:.82rem;color:var(--mute);padding-top:6px}
+.empty{text-align:center;color:var(--mute);padding:60px 0;letter-spacing:.06em}
+#lb{position:fixed;inset:0;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;z-index:10;cursor:zoom-out;padding:24px}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+footer{text-align:center;color:var(--mute);font-size:.75rem;letter-spacing:.14em;padding:0 0 48px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="#">Wander With Me</a></h1>
+  <div class="tag">Moments from the road</div>
+</header>
+<main id="main"></main>
+<div id="lb"><img alt=""></div>
+<footer>© Wander With Me</footer>
+<script>
+(function(){
+  var main=document.getElementById('main'),lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),albums=null;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function path(p){return p.split('/').map(encodeURIComponent).join('/')}
+  function thumb(it){
+    if(it.type==='video'){var v=el('video');v.src=path(it.file)+'#t=0.1';v.muted=true;v.preload='metadata';v.playsInline=true;return v}
+    var i=el('img');i.loading='lazy';i.alt='';i.src=path(it.file);return i;
+  }
+  function home(){
+    main.textContent='';
+    if(!albums.length){main.appendChild(el('div','empty','New albums are on their way.'));return}
+    var g=el('div');g.id='albums';
+    albums.forEach(function(a){
+      var l=el('a','album');l.href='#'+encodeURIComponent(a.id);
+      var c=el('div','cover'),first=a.items&&a.items[0],cov=a.cover?{file:a.cover,type:/\.(mp4|mov|webm)$/i.test(a.cover)?'video':'image'}:first;
+      if(cov)c.appendChild(thumb(cov));
+      l.appendChild(c);l.appendChild(el('h2','',a.title));
+      l.appendChild(el('small','',(a.date?a.date+' · ':'')+(a.items?a.items.length:0)+' items'));
+      g.appendChild(l);
+    });
+    main.appendChild(g);
+  }
+  function album(id){
+    var a=albums.filter(function(x){return x.id===id})[0];
+    if(!a){home();return}
+    main.textContent='';
+    var b=el('a','back','← All trips');b.href='#';main.appendChild(b);
+    main.appendChild(el('h2','atitle',a.title));
+    main.appendChild(el('p','adate',a.date||''));
+    var g=el('div');g.id='grid';
+    (a.items||[]).forEach(function(it){
+      var f=el('figure'),m;
+      if(it.type==='video'){m=el('video');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=path(it.file)}
+      else{m=el('img');m.loading='lazy';m.alt=it.caption||a.title;m.src=path(it.file);m.addEventListener('click',function(){lbImg.src=m.src;lb.style.display='flex'})}
+      f.appendChild(m);if(it.caption)f.appendChild(el('figcaption','',it.caption));g.appendChild(f);
+    });
+    main.appendChild(g);
+    document.title=a.title+' · Wander With Me';window.scrollTo(0,0);
+  }
+  function route(){
+    if(!albums)return;
+    var h=decodeURIComponent(location.hash.slice(1));
+    document.title='Wander With Me';
+    h?album(h):home();
+  }
+  lb.addEventListener('click',function(){lb.style.display='none';lbImg.src=''});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.click()});
+  window.addEventListener('hashchange',route);
+  main.appendChild(el('div','empty','Loading…'));
+  fetch('data/albums.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){albums=d.albums||[];route()})
+    .catch(function(){main.textContent='';main.appendChild(el('div','empty','Could not load albums.'))});
+})();
+</script>
+</body>
+</html>
