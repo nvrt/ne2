@@ -101,11 +101,26 @@
   }
   .btn:hover,.btn:focus-visible{background:var(--ink);color:#fff}
 
-  /* Instagram */
-  .ig-embed{max-width:540px;margin:0 auto}
-  .ig-embed blockquote{margin:0 auto}
-  .ig-fallback{padding:30px 24px;text-align:center}
-  .ig-fallback p{margin:0 0 22px;color:var(--grey);letter-spacing:.08em}
+  /* Instagram — individual post/reel cards in a masonry grid,
+     placed as in the Muse copy: three columns, two on tablet,
+     one on phones; reels get the taller frame. */
+  .feed{columns:3;column-gap:28px}
+  @media (max-width:900px){.feed{columns:2;column-gap:20px}}
+  @media (max-width:560px){.feed{columns:1}}
+  .embed-card{break-inside:avoid;margin:0 0 28px}
+  .embed-frame{
+    position:relative;height:min(140vw,540px);
+    background:var(--wash);border:1px solid var(--line);overflow:hidden;
+  }
+  .embed-frame.is-reel{height:min(178vw,680px)}
+  .embed-skeleton{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:var(--faint);font-size:.85rem;font-weight:400;letter-spacing:.2em;
+    text-transform:uppercase;text-align:center;padding:20px;text-decoration:none;
+  }
+  .embed-frame iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff;
+  }
 
   /* Footer */
   footer{margin-top:150px;padding:0 0 64px;text-align:center}
@@ -167,13 +182,90 @@
     <section id="instagram" aria-labelledby="instagram-heading">
       <h2 id="instagram-heading">Instagram</h2>
       <div class="section-body">
-        <div class="ig-embed">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/nvrt/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-            <div class="ig-fallback">
-              <p>The latest posts and reels live on Instagram.</p>
-              <a class="btn" href="https://www.instagram.com/nvrt/" target="_blank" rel="noopener">View on Instagram</a>
-            </div>
-          </blockquote>
+        <div class="feed">
+        <article class="embed-card">
+          <div class="embed-frame">
+            <a class="embed-skeleton" href="https://www.instagram.com/p/DdegN63GhhY/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/p/DdegN63GhhY/embed/" title="Instagram post by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame is-reel">
+            <a class="embed-skeleton" href="https://www.instagram.com/reel/DhKGO_jNMW_/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/reel/DhKGO_jNMW_/embed/" title="Instagram reel by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame">
+            <a class="embed-skeleton" href="https://www.instagram.com/p/DWSN3nPCsx3/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/p/DWSN3nPCsx3/embed/" title="Instagram post by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame is-reel">
+            <a class="embed-skeleton" href="https://www.instagram.com/reel/DhHsK4htqrn/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/reel/DhHsK4htqrn/embed/" title="Instagram reel by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame">
+            <a class="embed-skeleton" href="https://www.instagram.com/p/DVI6JQWDZP8/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/p/DVI6JQWDZP8/embed/" title="Instagram post by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame is-reel">
+            <a class="embed-skeleton" href="https://www.instagram.com/reel/DhCoKoVtBmn/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/reel/DhCoKoVtBmn/embed/" title="Instagram reel by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame">
+            <a class="embed-skeleton" href="https://www.instagram.com/p/DKh1bJCInrx/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/p/DKh1bJCInrx/embed/" title="Instagram post by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame is-reel">
+            <a class="embed-skeleton" href="https://www.instagram.com/reel/DhAIX4iNu25/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/reel/DhAIX4iNu25/embed/" title="Instagram reel by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame">
+            <a class="embed-skeleton" href="https://www.instagram.com/p/DJ5XbujBadn/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/p/DJ5XbujBadn/embed/" title="Instagram post by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame is-reel">
+            <a class="embed-skeleton" href="https://www.instagram.com/reel/Dg987q_NkfX/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/reel/Dg987q_NkfX/embed/" title="Instagram reel by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame">
+            <a class="embed-skeleton" href="https://www.instagram.com/p/DJx9jDyxfh9/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/p/DJx9jDyxfh9/embed/" title="Instagram post by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
+
+        <article class="embed-card">
+          <div class="embed-frame is-reel">
+            <a class="embed-skeleton" href="https://www.instagram.com/reel/Dg7RERFN5c7/" target="_blank" rel="noopener">@nvrt on Instagram</a>
+            <iframe data-src="https://www.instagram.com/reel/Dg7RERFN5c7/embed/" title="Instagram reel by @nvrt" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no"></iframe>
+          </div>
+        </article>
         </div>
         <div class="button-row">
           <a class="btn" href="https://www.instagram.com/nvrt/" target="_blank" rel="noopener">Follow on Instagram</a>
@@ -202,10 +294,29 @@
   </div>
 </dialog>
 
-<script async src="https://www.instagram.com/embed.js"></script>
 <script>
 (function () {
   "use strict";
+
+  /* Mount each Instagram embed only as it nears the viewport. */
+  var frames = document.querySelectorAll(".embed-frame iframe[data-src]");
+  function mount(frame) {
+    if (frame.getAttribute("src")) return;
+    frame.setAttribute("src", frame.getAttribute("data-src"));
+  }
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          mount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "600px 0px" });
+    frames.forEach(function (frame) { observer.observe(frame); });
+  } else {
+    frames.forEach(mount);
+  }
 
   // Published photographs: { src, caption, place }
   var items = [
