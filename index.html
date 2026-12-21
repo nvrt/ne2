@@ -4,22 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Wander With Me — travel photos and moments from Instagram." />
+<meta name="description" content="Wander With Me — Moments from the road" />
 <link rel="icon" href="data:," />
 <title>Wander With Me</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#ffffff;
-    --ink:#1a1a18;
-    --muted:#6f6f6a;
-    --faint:#a3a39c;
-    --line:#e9e9e4;
-    --wash:#f7f7f4;
-    --accent:#3d6b57;
-    --radius:18px;
+    --ink:#141414;
+    --grey:#8f8f8f;
+    --faint:#a8a8a8;
+    --line:#e7e7e7;
+    --wash:#f7f7f7;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -29,210 +27,165 @@
   }
   body{
     margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    font-family:"Inter","Helvetica Neue",Helvetica,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    font-size:16px;line-height:1.6;font-weight:300;-webkit-font-smoothing:antialiased;
   }
   button{font:inherit;cursor:pointer}
   a{color:inherit}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  @media (max-width:560px){.wrap{padding:0 18px}}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  @media (max-width:560px){.wrap{padding:0 20px}}
+  [hidden]{display:none !important}
 
-  header{
-    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
-  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:-.01em;padding:8px 0}
-  .brand svg{flex:none}
-  nav{display:flex;align-items:center;gap:2px}
-  nav a{
-    text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:600;
-    padding:9px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
-  }
-  nav a:hover{color:var(--ink);background:var(--wash)}
-  @media (max-width:420px){nav a{padding:9px 8px;font-size:.86rem}}
-
-  .hero{padding:38px 0 10px;text-align:center}
-  @media (max-width:560px){.hero{padding:28px 0 6px}}
+  /* Title block */
+  .hero{padding:118px 0 0;text-align:center}
+  @media (max-width:700px){.hero{padding-top:72px}}
   h1{
-    font-family:"Newsreader",Georgia,serif;font-weight:500;
-    font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin:0;
+    margin:0;font-weight:200;text-transform:uppercase;color:var(--ink);
+    font-size:clamp(1.9rem,6.2vw,4.3rem);line-height:1.15;letter-spacing:.34em;
+    /* offset the trailing letterspacing so the title sits truly centered */
+    text-indent:.34em;
   }
-  h1 em{font-style:italic;color:var(--accent)}
-  .lede{
-    max-width:520px;margin:12px auto 0;color:var(--muted);font-size:1rem;line-height:1.55;
+  @media (max-width:560px){h1{letter-spacing:.24em;text-indent:.24em}}
+  .subtitle{
+    margin:34px 0 0;color:var(--grey);font-size:1rem;font-weight:300;
+    letter-spacing:.16em;text-indent:.16em;
   }
+  @media (max-width:700px){.subtitle{margin-top:24px;font-size:.92rem}}
 
-  section{padding:34px 0}
-  @media (max-width:560px){section{padding:26px 0}}
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  /* Sections */
+  section{margin-top:118px}
+  @media (max-width:700px){section{margin-top:80px}}
   h2{
-    font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-.015em;
-    font-size:clamp(1.55rem,3.5vw,2.05rem);line-height:1.12;margin:0;
+    margin:0;padding-bottom:20px;border-bottom:1px solid var(--line);
+    font-size:.95rem;font-weight:400;text-transform:uppercase;
+    letter-spacing:.38em;color:var(--grey);
   }
-  h2 em{font-style:italic;color:var(--accent)}
-  .head-note{color:var(--faint);font-size:.88rem;font-weight:600;margin:0}
-  .head-note a{color:var(--accent);text-decoration:none;font-weight:700}
-  .head-note a:hover{text-decoration:underline}
+  .section-body{margin-top:52px}
+  @media (max-width:700px){.section-body{margin-top:38px}}
 
-  .grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
-  }
-  @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:520px){.grid{grid-template-columns:1fr;gap:26px}}
-
+  /* Photographs — small thumbnails, six across on desktop */
+  .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 14px}
+  @media (max-width:1024px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media (max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}}
   .card{margin:0}
   .thumb{
-    position:relative;display:block;width:100%;padding:0;border:0;background:var(--wash);
-    border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;cursor:zoom-in;
+    position:relative;display:block;width:100%;padding:0;border:0;
+    background:var(--wash);overflow:hidden;aspect-ratio:4/5;cursor:zoom-in;
   }
   .thumb img{
     width:100%;height:100%;object-fit:cover;display:block;
-    transition:transform .45s ease;
+    transition:transform .5s ease;
   }
-  .card:hover .thumb img{transform:scale(1.03)}
-  .card figcaption{padding:12px 4px 0}
-  .caption{
-    font-family:"Newsreader",Georgia,serif;font-size:1.1rem;font-weight:500;color:var(--ink);
-    margin:0;line-height:1.4;
+  .card:hover .thumb img{transform:scale(1.025)}
+  .card figcaption{padding:10px 2px 0;text-align:center}
+  .caption{margin:0;font-size:.82rem;font-weight:300;letter-spacing:.04em;color:var(--ink);overflow-wrap:break-word}
+  .where{
+    margin:4px 0 0;font-size:.62rem;font-weight:400;text-transform:uppercase;
+    letter-spacing:.2em;text-indent:.2em;color:var(--faint);overflow-wrap:break-word;
   }
-  .where{color:var(--faint);font-size:.83rem;font-weight:600;margin:3px 0 0}
-
   .empty{
-    border:1px solid var(--line);border-radius:24px;padding:40px 28px;text-align:center;
+    margin:0;padding:36px 0;text-align:center;color:var(--grey);
+    letter-spacing:.12em;font-size:.95rem;
   }
-  .empty .mark{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.45rem;margin:0 0 8px}
-  .empty p{margin:0 auto;color:var(--muted);max-width:420px}
-  [hidden]{display:none !important}
 
-  #instagram{border-top:1px solid var(--line)}
+  /* Outlined buttons */
+  .button-row{margin-top:66px;text-align:center}
+  @media (max-width:700px){.button-row{margin-top:48px}}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:54px;padding:16px 36px;border:1px solid var(--ink);
+    background:#fff;color:var(--ink);text-decoration:none;
+    font-size:.85rem;font-weight:400;text-transform:uppercase;
+    letter-spacing:.24em;text-indent:.24em;
+    transition:background .2s ease,color .2s ease;
+  }
+  .btn:hover,.btn:focus-visible{background:var(--ink);color:#fff}
+
+  /* Instagram */
   .ig-embed{max-width:540px;margin:0 auto}
   .ig-embed blockquote{margin:0 auto}
-  .ig-fallback{
-    border:1px solid var(--line);border-radius:24px;padding:36px 28px;text-align:center;
+  .ig-fallback{padding:30px 24px;text-align:center}
+  .ig-fallback p{margin:0 0 22px;color:var(--grey);letter-spacing:.08em}
+
+  /* Footer */
+  footer{margin-top:150px;padding:0 0 64px;text-align:center}
+  @media (max-width:700px){footer{margin-top:104px;padding-bottom:48px}}
+  footer p{
+    margin:0;color:var(--faint);font-size:.8rem;font-weight:400;
+    text-transform:uppercase;letter-spacing:.32em;text-indent:.32em;
   }
-  .ig-fallback p{margin:0 auto 16px;color:var(--muted);max-width:400px}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    min-height:46px;padding:11px 24px;border-radius:999px;border:1px solid var(--ink);
-    background:var(--ink);color:#fff;font-weight:700;font-size:.93rem;text-decoration:none;
-    transition:background .18s ease,border-color .18s ease;
-  }
-  .btn:hover{background:var(--accent);border-color:var(--accent)}
 
-  #about{border-top:1px solid var(--line)}
-  .about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:36px;align-items:start}
-  @media (max-width:760px){.about-grid{grid-template-columns:1fr;gap:14px}}
-  .about-grid p{color:var(--muted);margin:0 0 10px;font-size:1rem}
-  .about-grid p:last-child{margin-bottom:0}
-  .about-grid p strong{color:var(--ink)}
-
-  footer{border-top:1px solid var(--line);padding:24px 0 34px}
-  .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--faint);font-size:.88rem;font-weight:600}
-  .foot a{color:var(--muted);text-decoration:none;padding:6px 0;display:inline-block}
-  .foot a:hover{color:var(--ink)}
-
+  /* Lightbox */
   dialog.lightbox{
     border:0;padding:0;background:transparent;max-width:min(1020px,94vw);width:100%;
   }
-  dialog.lightbox::backdrop{background:rgba(20,20,18,.88);backdrop-filter:blur(6px)}
-  .lb-frame{background:#fff;border-radius:20px;overflow:hidden}
+  dialog.lightbox::backdrop{background:rgba(16,16,16,.9)}
+  .lb-frame{background:#fff}
   .lb-media{background:#111;display:flex;align-items:center;justify-content:center;max-height:76vh}
   .lb-media img{max-width:100%;max-height:76vh;display:block;object-fit:contain}
-  .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;flex-wrap:wrap}
-  .lb-caption{font-family:"Newsreader",Georgia,serif;font-size:1.18rem;font-weight:500}
-  .lb-caption small{display:block;font-family:"Manrope",sans-serif;font-size:.82rem;color:var(--faint);font-weight:600;margin-top:2px}
-  .lb-controls{display:flex;gap:8px}
-  .lb-controls button{
-    min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;
-    border:1px solid var(--line);background:#fff;font-weight:700;font-size:.9rem;color:var(--ink);
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  .lb-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:14px;padding:18px 22px;flex-wrap:wrap;
   }
-  .lb-controls button:hover{border-color:var(--ink)}
+  .lb-caption{font-size:1rem;font-weight:300;letter-spacing:.06em}
+  .lb-caption small{
+    display:block;font-size:.72rem;color:var(--faint);font-weight:400;
+    text-transform:uppercase;letter-spacing:.26em;margin-top:4px;
+  }
+  .lb-controls{display:flex;gap:10px}
+  .lb-controls button{
+    min-height:44px;padding:10px 20px;border:1px solid var(--ink);
+    background:#fff;color:var(--ink);font-size:.78rem;font-weight:400;
+    text-transform:uppercase;letter-spacing:.2em;text-indent:.2em;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .2s ease,color .2s ease;
+  }
+  .lb-controls button:hover{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Wander With Me — home">
-      <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-        <circle cx="5" cy="20" r="2.4" fill="#3d6b57"/>
-        <path d="M5 20 C 9 10, 13 22, 17 12" stroke="#3d6b57" stroke-width="1.8" stroke-dasharray="3 3.4" stroke-linecap="round"/>
-        <path d="M17 5.5c2.9 0 5 2.1 5 4.7 0 3.4-5 7.3-5 7.3s-5-3.9-5-7.3c0-2.6 2.1-4.7 5-4.7Z" fill="#1a1a18"/>
-        <circle cx="17" cy="10.2" r="1.8" fill="#fff"/>
-      </svg>
-      Wander With Me
-    </a>
-    <nav aria-label="Page sections">
-      <a href="#gallery">Gallery</a>
-      <a href="#instagram">Instagram</a>
-      <a href="#about">About</a>
-    </nav>
+<main>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Wander With Me</h1>
+      <p class="subtitle">Moments from the road</p>
+    </div>
+
+    <section id="photographs" aria-labelledby="photographs-heading">
+      <h2 id="photographs-heading">Photographs</h2>
+      <div class="section-body">
+        <p class="empty" id="empty-state">New photographs are on their way.</p>
+        <div class="grid" id="grid" hidden></div>
+        <div class="button-row">
+          <a class="btn" href="https://www.flickr.com/photos/nvrt/" target="_blank" rel="noopener">See more on Flickr</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="instagram" aria-labelledby="instagram-heading">
+      <h2 id="instagram-heading">Instagram</h2>
+      <div class="section-body">
+        <div class="ig-embed">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/nvrt/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
+            <div class="ig-fallback">
+              <p>The latest posts and reels live on Instagram.</p>
+              <a class="btn" href="https://www.instagram.com/nvrt/" target="_blank" rel="noopener">View on Instagram</a>
+            </div>
+          </blockquote>
+        </div>
+        <div class="button-row">
+          <a class="btn" href="https://www.instagram.com/nvrt/" target="_blank" rel="noopener">Follow on Instagram</a>
+        </div>
+      </div>
+    </section>
+
   </div>
-</header>
-
-<main id="top">
-
-  <div class="hero">
-    <div class="wrap">
-      <h1>Wander <em>with me.</em></h1>
-      <p class="lede">Places, light, and small moments along the way — in photos, and on Instagram.</p>
-    </div>
-  </div>
-
-  <section id="gallery" aria-labelledby="gallery-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="gallery-heading">The <em>gallery</em></h2>
-        <p class="head-note" id="photo-count"></p>
-      </div>
-
-      <div class="empty" id="empty-state">
-        <p class="mark">The journey starts with a single frame.</p>
-        <p>New photos are on their way — meanwhile, the latest moments are on Instagram below.</p>
-      </div>
-
-      <div class="grid" id="grid" hidden></div>
-    </div>
-  </section>
-
-  <section id="instagram" aria-labelledby="instagram-heading">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="instagram-heading">On <em>Instagram</em></h2>
-        <p class="head-note">Latest posts &amp; reels · <a href="https://www.instagram.com/nvrt/" target="_blank" rel="noopener">@nvrt</a></p>
-      </div>
-
-      <div class="ig-embed">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/nvrt/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14">
-          <div class="ig-fallback">
-            <p>The latest posts and reels live on Instagram.</p>
-            <a class="btn" href="https://www.instagram.com/nvrt/" target="_blank" rel="noopener">View @nvrt on Instagram</a>
-          </div>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" aria-labelledby="about-heading">
-    <div class="wrap about-grid">
-      <h2 id="about-heading">About <em>this corner</em></h2>
-      <div>
-        <p><strong>Wander With Me</strong> is a personal collection of travel photos — views worth pausing for, and the small in-between moments that make a trip feel like a story.</p>
-        <p>New moments are added as the journey continues. If you're here, you're invited along for the ride.</p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <span>Wander With Me</span>
-    <span><a href="#gallery">Gallery</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/nvrt/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></span>
-  </div>
+  <p>&copy; Wander With Me</p>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
@@ -241,14 +194,8 @@
     <div class="lb-bar">
       <div class="lb-caption"><span id="lb-title"></span><small id="lb-sub"></small></div>
       <div class="lb-controls">
-        <button type="button" id="lb-prev" aria-label="Previous photo">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
-          Prev
-        </button>
-        <button type="button" id="lb-next" aria-label="Next photo">
-          Next
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
-        </button>
+        <button type="button" id="lb-prev">Prev</button>
+        <button type="button" id="lb-next">Next</button>
         <button type="button" id="lb-close">Close</button>
       </div>
     </div>
@@ -260,7 +207,7 @@
 (function () {
   "use strict";
 
-  // Published photos: { src, caption, place }
+  // Published photographs: { src, caption, place }
   var items = [
   {
     "src": "media/001-dsc00741-2.jpg",
@@ -277,7 +224,6 @@
 
   var grid = document.getElementById("grid");
   var emptyState = document.getElementById("empty-state");
-  var photoCount = document.getElementById("photo-count");
   var lightbox = document.getElementById("lightbox");
   var lbMedia = document.getElementById("lb-media");
   var lbTitle = document.getElementById("lb-title");
@@ -286,13 +232,10 @@
   function render() {
     emptyState.hidden = items.length !== 0;
     grid.hidden = items.length === 0;
-    photoCount.textContent = items.length
-      ? items.length + (items.length === 1 ? " photo" : " photos")
-      : "";
     grid.innerHTML = "";
 
     items.forEach(function (item, index) {
-      var label = item.caption || "Photo";
+      var label = item.caption || "Photograph";
       var card = document.createElement("figure");
       card.className = "card";
 
@@ -332,7 +275,7 @@
   function showLightboxItem() {
     if (lbIndex < 0 || lbIndex >= items.length) return;
     var item = items[lbIndex];
-    var label = item.caption || "Photo";
+    var label = item.caption || "Photograph";
     lbMedia.innerHTML = "";
     var img = document.createElement("img");
     img.src = item.src;
