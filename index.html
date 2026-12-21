@@ -1,104 +1,473 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Wander With Me — Navreet's personal collection of travel photos and videos." />
+<link rel="icon" href="data:," />
 <title>Wander With Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--mute:#888;--soft:#f6f6f6;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:300;line-height:1.6}
-header{text-align:center;padding:72px 24px 36px}
-h1{font-weight:200;font-size:clamp(2rem,6vw,3.2rem);letter-spacing:.18em;text-transform:uppercase;margin:0}
-h1 a{color:inherit;text-decoration:none}
-.tag{color:var(--mute);letter-spacing:.12em;font-size:.85rem;margin-top:12px}
-main{max-width:1100px;margin:0 auto;padding:0 20px 80px}
-#albums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-@media(max-width:800px){#albums{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){#albums{grid-template-columns:1fr}}
-.album{display:block;color:inherit;text-decoration:none}
-.cover{aspect-ratio:4/3;background:var(--soft);overflow:hidden}
-.cover img,.cover video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.album:hover .cover img{transform:scale(1.03)}
-.album h2{font-weight:300;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;margin:12px 0 0}
-.album small{color:var(--mute);letter-spacing:.06em}
-.back{display:inline-block;margin:0 0 8px;color:var(--mute);text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
-.back:hover{color:var(--ink)}
-.atitle{font-weight:200;font-size:1.8rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
-.adate{color:var(--mute);margin:0 0 28px}
-#grid{column-count:3;column-gap:16px}
-@media(max-width:800px){#grid{column-count:2}}
-@media(max-width:480px){#grid{column-count:1}}
-figure{break-inside:avoid;margin:0 0 16px}
-figure img,figure video{display:block;width:100%;height:auto;background:var(--soft)}
-figure img{cursor:zoom-in}
-figcaption{font-size:.82rem;color:var(--mute);padding-top:6px}
-.empty{text-align:center;color:var(--mute);padding:60px 0;letter-spacing:.06em}
-#lb{position:fixed;inset:0;background:rgba(255,255,255,.97);display:none;align-items:center;justify-content:center;z-index:10;cursor:zoom-out;padding:24px}
-#lb img{max-width:100%;max-height:100%;object-fit:contain}
-footer{text-align:center;color:var(--mute);font-size:.75rem;letter-spacing:.14em;padding:0 0 48px;text-transform:uppercase}
+  :root{
+    --bg:#ffffff;
+    --ink:#1a1a18;
+    --muted:#6f6f6a;
+    --faint:#a3a39c;
+    --line:#e9e9e4;
+    --wash:#f7f7f4;
+    --accent:#3d6b57;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  @media (max-width:560px){.wrap{padding:0 18px}}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em;padding:8px 0}
+  .brand svg{flex:none}
+  nav{display:flex;align-items:center;gap:4px}
+  nav a{
+    text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:600;
+    padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav a:hover{color:var(--ink);background:var(--wash)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:84px 0 56px;text-align:center;position:relative;overflow:hidden}
+  @media (max-width:560px){.hero{padding:52px 0 40px}}
+  .hero .byline{
+    font-size:.82rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+    margin:0 0 20px;
+  }
+  h1{
+    font-family:"Newsreader",Georgia,serif;font-weight:500;
+    font-size:clamp(3rem,9vw,6.2rem);line-height:1.02;letter-spacing:-.02em;margin:0;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{
+    max-width:560px;margin:26px auto 0;color:var(--muted);font-size:1.12rem;line-height:1.65;
+  }
+  .route{margin:44px auto 0;max-width:760px;width:100%;height:auto;display:block}
+  .route .path{stroke-dasharray:5 7}
+  .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid var(--ink);
+    background:var(--ink);color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;
+    transition:background .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .stats{
+    display:flex;justify-content:center;gap:0;margin-top:48px;flex-wrap:wrap;
+  }
+  .stat{padding:4px 34px;text-align:center}
+  .stat + .stat{border-left:1px solid var(--line)}
+  @media (max-width:560px){.stat{padding:4px 20px}}
+  .stat b{
+    display:block;font-family:"Newsreader",Georgia,serif;font-weight:500;
+    font-size:1.9rem;line-height:1.1;
+  }
+  .stat span{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  @media (max-width:560px){section{padding:44px 0}}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  h2{
+    font-family:"Newsreader",Georgia,serif;font-weight:500;letter-spacing:-.015em;
+    font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.12;margin:0;
+  }
+  h2 em{font-style:italic;color:var(--accent)}
+
+
+  /* ---------- gallery ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{
+    min-height:40px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);font-weight:700;font-size:.9rem;
+    transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px;
+  }
+  @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.grid{grid-template-columns:1fr;gap:26px}}
+
+  .card{margin:0}
+  .thumb{
+    position:relative;display:block;width:100%;padding:0;border:0;background:var(--wash);
+    border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;cursor:zoom-in;
+  }
+  .thumb img,.thumb video{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .45s ease;
+  }
+  .card:hover .thumb img,.card:hover .thumb video{transform:scale(1.03)}
+  .badge{
+    position:absolute;top:12px;left:12px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.92);color:var(--ink);
+    font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;
+  }
+  .play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none;
+  }
+  .play span{
+    width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.94);
+    display:flex;align-items:center;justify-content:center;color:var(--ink);
+    box-shadow:0 6px 24px rgba(0,0,0,.14);
+  }
+  .card figcaption{padding:14px 4px 0}
+  .caption{
+    font-family:"Newsreader",Georgia,serif;font-size:1.12rem;font-weight:500;color:var(--ink);
+    margin:0;line-height:1.4;
+  }
+  .when{color:var(--faint);font-size:.83rem;font-weight:600;margin:4px 0 0}
+
+  .empty{
+    border:1px solid var(--line);border-radius:24px;padding:64px 28px;text-align:center;margin-top:26px;
+  }
+  .empty .mark{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.6rem;margin:0 0 10px}
+  .empty p{margin:0 auto;color:var(--muted);max-width:420px}
+  .status{min-height:1.6em;margin:16px 4px 0;color:var(--accent);font-weight:600;font-size:.93rem}
+  [hidden]{display:none !important}
+
+  /* ---------- about ---------- */
+  #about{border-top:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;gap:24px}}
+  .about-grid p{color:var(--muted);margin:0 0 16px;font-size:1.05rem}
+  .about-grid p strong{color:var(--ink)}
+  .signature{
+    font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.7rem;color:var(--ink);margin-top:26px;
+  }
+
+  footer{border-top:1px solid var(--line);padding:36px 0 44px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:.88rem;font-weight:600}
+  .foot a{color:var(--muted);text-decoration:none;padding:6px 0;display:inline-block}
+  .foot a:hover{color:var(--ink)}
+
+  /* ---------- lightbox ---------- */
+  dialog.lightbox{
+    border:0;padding:0;background:transparent;max-width:min(1020px,94vw);width:100%;
+  }
+  dialog.lightbox::backdrop{background:rgba(20,20,18,.88);backdrop-filter:blur(6px)}
+  .lb-frame{background:#fff;border-radius:20px;overflow:hidden}
+  .lb-media{background:#111;display:flex;align-items:center;justify-content:center;max-height:76vh}
+  .lb-media img,.lb-media video{max-width:100%;max-height:76vh;display:block;object-fit:contain}
+  .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;flex-wrap:wrap}
+  .lb-caption{font-family:"Newsreader",Georgia,serif;font-size:1.2rem;font-weight:500}
+  .lb-caption small{display:block;font-family:"Manrope",sans-serif;font-size:.82rem;color:var(--faint);font-weight:600;margin-top:2px}
+  .lb-controls{display:flex;gap:8px}
+  .lb-controls button{
+    min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;font-weight:700;font-size:.9rem;color:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .lb-controls button:hover{border-color:var(--ink)}
 </style>
 </head>
 <body>
+
 <header>
-  <h1><a href="#">Wander With Me</a></h1>
-  <div class="tag">Moments from the road</div>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Wander With Me — home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <circle cx="5" cy="20" r="2.4" fill="#3d6b57"/>
+        <path d="M5 20 C 9 10, 13 22, 17 12" stroke="#3d6b57" stroke-width="1.8" stroke-dasharray="3 3.4" stroke-linecap="round"/>
+        <path d="M17 5.5c2.9 0 5 2.1 5 4.7 0 3.4-5 7.3-5 7.3s-5-3.9-5-7.3c0-2.6 2.1-4.7 5-4.7Z" fill="#1a1a18"/>
+        <circle cx="17" cy="10.2" r="1.8" fill="#fff"/>
+      </svg>
+      Wander With Me
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
 </header>
-<main id="main"></main>
-<div id="lb"><img alt=""></div>
-<footer>© Wander With Me</footer>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="byline">Navreet&rsquo;s travel journal</p>
+      <h1>Wander<br><em>with me.</em></h1>
+      <p class="lede">A quiet corner for the places, light, and small moments along the way — collected in photos and videos, one journey at a time.</p>
+
+      <svg class="route" viewBox="0 0 760 120" fill="none" aria-hidden="true">
+        <path class="path" d="M24 96 C 150 30, 250 112, 380 62 S 610 18, 716 52" stroke="#3d6b57" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="24" cy="96" r="5" fill="#3d6b57"/>
+        <circle cx="24" cy="96" r="11" stroke="#3d6b57" stroke-opacity=".35" stroke-width="1.5"/>
+        <circle cx="380" cy="62" r="4" fill="#fff" stroke="#3d6b57" stroke-width="2"/>
+        <path d="M716 26c9.4 0 16 6.6 16 15 0 10.8-16 23-16 23s-16-12.2-16-23c0-8.4 6.6-15 16-15Z" fill="#1a1a18"/>
+        <circle cx="716" cy="41" r="5.6" fill="#fff"/>
+      </svg>
+
+      <div class="hero-actions">
+        <a class="btn" href="#gallery">View the gallery</a>
+      </div>
+
+      <div class="stats" aria-label="Gallery totals">
+        <div class="stat"><b id="stat-total">0</b><span>Moments</span></div>
+        <div class="stat"><b id="stat-photos">0</b><span>Photos</span></div>
+        <div class="stat"><b id="stat-videos">0</b><span>Videos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="gallery" aria-labelledby="gallery-heading" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gallery-heading">The <em>gallery</em></h2>
+        <div class="filters" role="group" aria-label="Filter gallery">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="photo" aria-pressed="false">Photos</button>
+          <button class="chip" type="button" data-filter="video" aria-pressed="false">Videos</button>
+        </div>
+      </div>
+
+      <div class="empty" id="empty-state">
+        <p class="mark">The journey starts with a single frame.</p>
+        <p>New moments are on their way — check back soon as the collection grows, one journey at a time.</p>
+      </div>
+
+      <div class="grid" id="grid" hidden></div>
+      <p class="status" id="filter-empty" hidden>Nothing in this view yet.</p>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-heading">
+    <div class="wrap about-grid">
+      <h2 id="about-heading">About<br><em>this corner</em></h2>
+      <div>
+        <p><strong>Wander With Me</strong> is Navreet&rsquo;s personal collection of travel photos and videos — the views worth pausing for, and the small in-between moments that make a trip feel like a story.</p>
+        <p>New moments are added as the journey continues. If you&rsquo;re here, you&rsquo;re invited along for the ride.</p>
+        <p class="signature">— Navreet</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Wander With Me · by Navreet</span>
+    <span><a href="#gallery">Gallery</a> &nbsp;·&nbsp; <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo and video viewer">
+  <div class="lb-frame">
+    <div class="lb-media" id="lb-media"></div>
+    <div class="lb-bar">
+      <div class="lb-caption"><span id="lb-title"></span><small id="lb-sub"></small></div>
+      <div class="lb-controls">
+        <button type="button" id="lb-prev" aria-label="Previous item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+          Prev
+        </button>
+        <button type="button" id="lb-next" aria-label="Next item">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+        </button>
+        <button type="button" id="lb-close">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <script>
-(function(){
-  var main=document.getElementById('main'),lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),albums=null;
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function path(p){return p.split('/').map(encodeURIComponent).join('/')}
-  function thumb(it){
-    if(it.type==='video'){var v=el('video');v.src=path(it.file)+'#t=0.1';v.muted=true;v.preload='metadata';v.playsInline=true;return v}
-    var i=el('img');i.loading='lazy';i.alt='';i.src=path(it.file);return i;
+(function () {
+  "use strict";
+
+  // Published moments live here: { src, kind: "photo"|"video", caption, date: "YYYY-MM-DD" }
+  var items = [];
+  var filter = "all";
+  var lbIndex = -1; // index into the currently visible list
+
+  var grid = document.getElementById("grid");
+  var emptyState = document.getElementById("empty-state");
+  var filterEmpty = document.getElementById("filter-empty");
+  var lightbox = document.getElementById("lightbox");
+  var lbMedia = document.getElementById("lb-media");
+  var lbTitle = document.getElementById("lb-title");
+  var lbSub = document.getElementById("lb-sub");
+
+  function formatDate(value) {
+    if (!value) return "";
+    var date = new Date(value + "T00:00:00");
+    if (isNaN(date.getTime())) return "";
+    return date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   }
-  function home(){
-    main.textContent='';
-    if(!albums.length){main.appendChild(el('div','empty','New albums are on their way.'));return}
-    var g=el('div');g.id='albums';
-    albums.forEach(function(a){
-      var l=el('a','album');l.href='#'+encodeURIComponent(a.id);
-      var c=el('div','cover'),first=a.items&&a.items[0],cov=a.cover?{file:a.cover,type:/\.(mp4|mov|webm)$/i.test(a.cover)?'video':'image'}:first;
-      if(cov)c.appendChild(thumb(cov));
-      l.appendChild(c);l.appendChild(el('h2','',a.title));
-      l.appendChild(el('small','',(a.date?a.date+' · ':'')+(a.items?a.items.length:0)+' items'));
-      g.appendChild(l);
+
+  function visibleItems() {
+    if (filter === "all") return items.slice();
+    return items.filter(function (item) { return item.kind === filter; });
+  }
+
+  function updateStats() {
+    var photos = items.filter(function (i) { return i.kind === "photo"; }).length;
+    document.getElementById("stat-total").textContent = items.length;
+    document.getElementById("stat-photos").textContent = photos;
+    document.getElementById("stat-videos").textContent = items.length - photos;
+  }
+
+  function render() {
+    updateStats();
+    var visible = visibleItems();
+    emptyState.hidden = items.length !== 0;
+    grid.hidden = visible.length === 0;
+    filterEmpty.hidden = !(items.length > 0 && visible.length === 0);
+    grid.innerHTML = "";
+
+    visible.forEach(function (item, visIndex) {
+      var label = item.caption || (item.kind === "photo" ? "Photo" : "Video");
+      var card = document.createElement("figure");
+      card.className = "card";
+
+      var thumb = document.createElement("button");
+      thumb.type = "button";
+      thumb.className = "thumb";
+      thumb.setAttribute("aria-label", "Open " + label);
+
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = item.kind === "photo" ? "Photo" : "Video";
+      thumb.appendChild(badge);
+
+      if (item.kind === "photo") {
+        var img = document.createElement("img");
+        img.src = item.src;
+        img.alt = label;
+        img.loading = "lazy";
+        thumb.appendChild(img);
+      } else {
+        var video = document.createElement("video");
+        video.src = item.src;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.setAttribute("aria-label", label);
+        thumb.appendChild(video);
+        var play = document.createElement("span");
+        play.className = "play";
+        play.innerHTML = '<span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg></span>';
+        thumb.appendChild(play);
+      }
+      thumb.addEventListener("click", function () { openLightbox(visIndex); });
+      card.appendChild(thumb);
+
+      var captionWrap = document.createElement("figcaption");
+      if (item.caption) {
+        var caption = document.createElement("p");
+        caption.className = "caption";
+        caption.textContent = item.caption;
+        captionWrap.appendChild(caption);
+      }
+      var whenText = formatDate(item.date);
+      if (whenText) {
+        var when = document.createElement("p");
+        when.className = "when";
+        when.textContent = whenText;
+        captionWrap.appendChild(when);
+      }
+      card.appendChild(captionWrap);
+      grid.appendChild(card);
     });
-    main.appendChild(g);
   }
-  function album(id){
-    var a=albums.filter(function(x){return x.id===id})[0];
-    if(!a){home();return}
-    main.textContent='';
-    var b=el('a','back','← All trips');b.href='#';main.appendChild(b);
-    main.appendChild(el('h2','atitle',a.title));
-    main.appendChild(el('p','adate',a.date||''));
-    var g=el('div');g.id='grid';
-    (a.items||[]).forEach(function(it){
-      var f=el('figure'),m;
-      if(it.type==='video'){m=el('video');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=path(it.file)}
-      else{m=el('img');m.loading='lazy';m.alt=it.caption||a.title;m.src=path(it.file);m.addEventListener('click',function(){lbImg.src=m.src;lb.style.display='flex'})}
-      f.appendChild(m);if(it.caption)f.appendChild(el('figcaption','',it.caption));g.appendChild(f);
+
+  /* ----- filters ----- */
+  var chips = document.querySelectorAll(".chip[data-filter]");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      filter = chip.getAttribute("data-filter");
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      render();
     });
-    main.appendChild(g);
-    document.title=a.title+' · Wander With Me';window.scrollTo(0,0);
+  });
+
+  /* ----- lightbox ----- */
+  function showLightboxItem() {
+    var visible = visibleItems();
+    if (lbIndex < 0 || lbIndex >= visible.length) return;
+    var item = visible[lbIndex];
+    var label = item.caption || (item.kind === "photo" ? "Photo" : "Video");
+    lbMedia.innerHTML = "";
+    if (item.kind === "photo") {
+      var img = document.createElement("img");
+      img.src = item.src;
+      img.alt = label;
+      lbMedia.appendChild(img);
+    } else {
+      var video = document.createElement("video");
+      video.src = item.src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      lbMedia.appendChild(video);
+    }
+    lbTitle.textContent = label;
+    var whenText = formatDate(item.date);
+    lbSub.textContent = (lbIndex + 1) + " of " + visible.length + (whenText ? " \u00b7 " + whenText : "");
   }
-  function route(){
-    if(!albums)return;
-    var h=decodeURIComponent(location.hash.slice(1));
-    document.title='Wander With Me';
-    h?album(h):home();
+
+  function openLightbox(index) {
+    lbIndex = index;
+    showLightboxItem();
+    if (typeof lightbox.showModal === "function") lightbox.showModal();
+    else lightbox.setAttribute("open", "");
   }
-  lb.addEventListener('click',function(){lb.style.display='none';lbImg.src=''});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.click()});
-  window.addEventListener('hashchange',route);
-  main.appendChild(el('div','empty','Loading…'));
-  fetch('data/albums.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){albums=d.albums||[];route()})
-    .catch(function(){main.textContent='';main.appendChild(el('div','empty','Could not load albums.'))});
+
+  function stepLightbox(delta) {
+    var visible = visibleItems();
+    if (visible.length === 0) return;
+    lbIndex = (lbIndex + delta + visible.length) % visible.length;
+    showLightboxItem();
+  }
+
+  document.getElementById("lb-prev").addEventListener("click", function () { stepLightbox(-1); });
+  document.getElementById("lb-next").addEventListener("click", function () { stepLightbox(1); });
+  document.getElementById("lb-close").addEventListener("click", function () { lightbox.close(); });
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener("close", function () { lbMedia.innerHTML = ""; });
+  document.addEventListener("keydown", function (event) {
+    if (!lightbox.open) return;
+    if (event.key === "ArrowLeft") stepLightbox(-1);
+    if (event.key === "ArrowRight") stepLightbox(1);
+  });
+
+  render();
 })();
 </script>
 </body>
